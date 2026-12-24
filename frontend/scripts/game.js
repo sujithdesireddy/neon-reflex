@@ -1,0 +1,24 @@
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const arena=$("arena"), start=$("startBtn"), title=$("signalTitle"), sub=$("signalSub"), icon=$("signalIcon");
+  const round=$("roundNumber"), avg=$("average"), fastest=$("fastest"), best=$("best"), hint=$("hint"), status=$("arenaStatus"), dots=[...$("roundDots").children];
+  let state="idle", timer=null, startedAt=0, results=[], soundOn=false, audio=null;
+  const personalBest=Number(localStorage.getItem("neon-reflex-best")||0);
+  const fmt=n=>Math.round(n).toString();
+  best.innerHTML=personalBest?fmt(personalBest)+'<small> ms</small>':'—<small> ms</small>';
+  function tone(freq=620,duration=.07){if(!soundOn)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
+  function setState(next){state=next;arena.dataset.state=next;start.disabled=next==="waiting"||next==="go"}
+  function resetRound(){clearTimeout(timer);setState("waiting");title.textContent="Wait for green";sub.textContent="Stay sharp. Don't click yet.";icon.textContent="⌛";status.textContent="SIGNAL PENDING";hint.textContent="Hold steady — the signal is random.";tone(240,.09);timer=setTimeout(()=>{if(state!=="waiting")return;setState("go");startedAt=performance.now();title.textContent="TAP NOW";sub.textContent="Click anywhere in this panel";icon.textContent="⚡";status.textContent="SIGNAL ACTIVE";tone(900,.12)},1200+Math.random()*3000)}
+  function updateStats(){if(!results.length)return;const mean=results.reduce((a,b)=>a+b,0)/results.length;avg.innerHTML=fmt(mean)+'<small> ms</small>';fastest.innerHTML=fmt(Math.min(...results))+'<small> ms</small>'}
+  function finish(){setState("result");const mean=results.reduce((a,b)=>a+b,0)/results.length;const label=mean<200?"Lightning reflexes.":mean<260?"Seriously quick.":mean<330?"Nice reactions.":"Keep practising.";title.textContent="Challenge complete";sub.textContent=label+" Average: "+fmt(mean)+" ms";icon.textContent="✦";status.textContent="SESSION COMPLETE";hint.textContent="You finished all five rounds. Run it back?";start.disabled=false;start.querySelector("span").textContent="Play again";tone(740,.16);if(!personalBest||mean<personalBest){localStorage.setItem("neon-reflex-best",String(Math.round(mean)));best.innerHTML=fmt(mean)+'<small> ms</small>'}}
+  function handleTap(){if(state==="waiting"){clearTimeout(timer);setState("bad");title.textContent="Too early!";sub.textContent="Wait until the panel turns green.";icon.textContent="✕";status.textContent="FALSE START";hint.textContent="No worries. Try again when you're ready.";tone(150,.16);start.disabled=false;start.querySelector("span").textContent="Try again";return}if(state==="go"){const ms=performance.now()-startedAt;results.push(ms);updateStats();dots[results.length-1].classList.add("done");setState("result");title.textContent=fmt(ms)+" ms";sub.textContent=results.length<5?"Round recorded. Take a breath.":"Last round recorded.";icon.textContent="✓";status.textContent="REACTION CAPTURED";hint.textContent=results.length<5?"Ready for the next one?":"Calculating your session…";tone(650,.07);if(results.length===5){finish()}else{start.disabled=false;start.querySelector("span").textContent="Next round"}}}
+  function begin(){clearTimeout(timer);results=[];dots.forEach(d=>d.classList.remove("done"));avg.innerHTML='—<small> ms</small>';fastest.innerHTML='—<small> ms</small>';round.textContent="1";start.querySelector("span").textContent="Get ready…";resetRound()}
+  function next(){if(state==="bad"||state==="idle"||state==="result"&&results.length===0){begin();return}if(state==="result"&&results.length>0&&results.length<5){round.textContent=String(results.length+1);start.querySelector("span").textContent="Get ready…";resetRound()}}
+  start.addEventListener("click",()=>{if(state==="waiting"||state==="go")return;if(results.length===0||state==="bad"||results.length===5){begin()}else{next()}});
+  arena.addEventListener("click",handleTap);
+  arena.addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();if(state==="idle"||state==="bad"||results.length===5)begin();else handleTap()}});
+  document.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&e.target!==start&&e.target!==arena){e.preventDefault();if(state==="idle"||state==="bad"||results.length===5)begin();else handleTap()}});
+  $("soundToggle").addEventListener("click",e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?"♫":"♩";e.currentTarget.setAttribute("aria-pressed",String(soundOn));tone()});
+  $("themeToggle").addEventListener("click",()=>document.body.classList.toggle("light"));
+  window.addEventListener("pagehide",()=>clearTimeout(timer));
+})();
