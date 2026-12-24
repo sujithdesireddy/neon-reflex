@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020"><meta name="description" content="Test your reflexes with Neon Reflex — a five-round reaction speed challenge.">
+  <title>Neon Reflex — Reaction Lab</title><link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="#" aria-label="Neon Reflex home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">REFLEX</span></span></a><div class="top-actions"><span class="status"><i></i> REACTION LAB / 001</span><button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">♫</button><button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button></div></header>
+  <main class="layout">
+    <section class="intro"><p class="eyebrow">A LITTLE TEST OF YOUR NERVOUS SYSTEM</p><h1>How fast are<br>your <span>reflexes?</span></h1><p class="lede">Five rounds. One average. No excuses. Wait for the signal, then react as fast as you can.</p><div class="meta-row"><span>◷ &nbsp;~30 SECONDS</span><span>⌁ &nbsp;5 ROUNDS</span><span>◎ &nbsp;100% YOU</span></div></section>
+    <section class="game-card" aria-label="Reaction speed game"><div class="card-head"><div><p class="eyebrow">LIVE PERFORMANCE</p><h2>Reaction test</h2></div><div class="round-pill">ROUND <b id="roundNumber">—</b><span>/ 5</span></div></div>
+      <div class="arena" id="arena" data-state="idle" tabindex="0" role="button" aria-label="Game area. Press start to begin."><div class="arena-grid"></div><div class="signal" id="signal"><div class="signal-icon" id="signalIcon">↗</div><p class="signal-title" id="signalTitle">Ready when you are</p><p class="signal-sub" id="signalSub">Press start to begin your test</p></div><div class="arena-footer"><span id="arenaStatus">SYSTEM STANDBY</span><span>INPUT: CLICK / SPACE</span></div></div>
+      <div class="controls"><button class="primary-btn" id="startBtn"><span>Start test</span><b>↗</b></button><p class="hint" id="hint">Find a comfortable position. No rush.</p></div>
+      <div class="stats"><div class="stat"><span>YOUR AVERAGE</span><strong id="average">—<small> ms</small></strong></div><div class="stat"><span>FASTEST</span><strong id="fastest">—<small> ms</small></strong></div><div class="stat"><span>PERSONAL BEST</span><strong id="best">—<small> ms</small></strong></div></div>
+    </section>
+    <section class="bottom-row"><div class="tip"><span class="tip-icon">✳</span><div><b>How it works</b><p>The panel turns green after a random delay. Tap the moment you see it. Clicking early counts as a false start.</p></div></div><div class="round-dots" id="roundDots" aria-label="Round progress"><i></i><i></i><i></i><i></i><i></i></div></section>
+    <footer><span>NEON REFLEX <span class="muted">/ TRAIN YOUR TIMING</span></span><span>MADE FOR THE MOMENT.</span></footer>
+  </main><script src="./scripts/game.js"></script>
+</body></html>
