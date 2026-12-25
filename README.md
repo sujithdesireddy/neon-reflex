@@ -1,21 +1,32 @@
-# Neon Reflex ⚡
+# Neon Reflex
 
-A polished, responsive reaction-time mini game built with vanilla HTML, CSS and JavaScript.
+A responsive reaction-time game built with **HTML, CSS, and vanilla JavaScript**. Test your reflexes across five rounds, track your performance, and try to beat your personal best.
 
 ## Play
-Open the deployed Vercel URL, press **Start test**, wait for the panel to turn green, then click/tap as quickly as possible. Five rounds make one challenge. Your best score is saved locally in your browser.
+
+Open the deployed application (add the public demo URL here when confirmed), or run it locally by opening `frontend/index.html` in a browser.
 
 ## Features
-- Five-round reaction challenge with randomized wait time
-- False-start detection and round-by-round feedback
-- Average, fastest and slowest reaction-time stats
-- Personal best saved with localStorage
-- Keyboard support (Space / Enter), touch-friendly controls
-- Sound toggle, light/dark theme toggle, responsive layout
-- Optional serverless health endpoint
+
+- Five-round reaction-time challenge with randomized wait periods.
+- False-start detection and round-by-round feedback.
+- Average, fastest, and slowest reaction-time statistics.
+- Personal-best tracking with browser local storage.
+- Keyboard support (Space / Enter) and touch-friendly controls.
+- Sound toggle and light/dark theme toggle.
+- Responsive interface for desktop and mobile screens.
+- Optional serverless health endpoint.
+
+## Tech stack
+
+- **Frontend:** HTML5, CSS3, vanilla JavaScript.
+- **Serverless endpoint:** JavaScript function for a lightweight health check.
+- **Hosting workflow:** Designed for deployment through Vercel.
+- **Persistence:** Browser local storage; game scores are not sent to a server.
 
 ## Project structure
-```
+
+```text
 neon-reflex/
 ├── frontend/
 │   ├── index.html
@@ -37,13 +48,45 @@ neon-reflex/
 ```
 
 ## Run locally
-No build tools or dependencies are required. Open `frontend/index.html` in a browser. For the optional API endpoint, deploy the repository to Vercel or run it with Vercel's local development tools.
 
-## Backend note
-The core game is intentionally client-side: it does not need a database or a server to measure reaction time. The `backend/` folder contains a small health handler, exposed through the Vercel function in `api/`. Scores remain private in the player's browser; no personal data is uploaded.
+No package installation or build step is required for the core game.
 
-## Deploy to Vercel
-Import this GitHub repository in Vercel. Keep the project root as `./`, use the Other framework preset (or let Vercel auto-detect), and leave build/install commands empty. Every push to `main` can trigger a new deployment.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/sujithdesireddy/neon-reflex.git
+   cd neon-reflex
+   ```
+
+2. Open `frontend/index.html` in your browser.
+
+The optional API endpoint can be tested with the Vercel development workflow.
+
+## Deploy with Vercel
+
+1. Import this repository into Vercel.
+2. Select the **Other** framework preset if automatic detection does not select one.
+3. Keep the project root at the repository root.
+4. Leave build and install commands empty for the static game.
+5. Deploy and verify the game and optional health endpoint.
+
+Subsequent pushes to the connected production branch can trigger deployments when Git integration is enabled.
+
+## Privacy
+
+The core game runs in the browser. Personal-best scores are stored locally using browser local storage; the game does not need an account or upload player scores to a backend.
+
+## Roadmap
+
+- [ ] Add a verified public demo link.
+- [ ] Add a short gameplay preview.
+- [ ] Expand keyboard and accessibility testing.
+- [ ] Add automated checks for the health endpoint.
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Built by [Sujith](https://github.com/sujithdesireddy).
